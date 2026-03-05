@@ -68,4 +68,6 @@ def evapostfix(tokens:list[str])->float:
         raise Eexception("expression invalide")
     return opstack[0]
 
-
+#juste pour dire que j'ai utilisé de l'IA, mais pas pour faire le code a ma 
+# place.Je l'ai utilisé pour quelques trucs ou jetais pas trop sur de comment 
+# les faire ,comme la partie error dans l'interface ou a des parties du code de shunting yard.
