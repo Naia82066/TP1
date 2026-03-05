@@ -44,8 +44,28 @@ def tokenize(expression:str)->list[str]:
     if nombre!="":
         tokens.append(nombre)
         return tokens
-def infixtopostfix(tokens:list[str])->list[str]:
-
-
+def evapostfix(tokens:list[str])->float:
+    opstack=[]
+    for token in tokens:
+        if token.replace(".","",1).isdigit():#sinombre
+            opstack.append(float(token))
+        else:
+            if len(opstack)<2:
+                raise Exception("expression invalide")
+            b=opstack.pop()
+            a=opstack.pop()
+            if token=="+":
+                opstack.append(a+b)
+            elif token=="-":
+                opstack.append(a-b)
+            elif token=="/":
+                if b==0:
+                    raise Exception("impposible.divisoin apr zero")
+                opstack.append(a/b)
+            elif token=="*":
+                opstack.append(a*b)
+    if len(opstack)!=1:
+        raise Eexception("expression invalide")
+    return opstack[0]
 
 
